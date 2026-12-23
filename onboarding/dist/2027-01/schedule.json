@@ -1,0 +1,779 @@
+{
+  "cohort": {
+    "id": "2027-01",
+    "label": "January 2027 cohort",
+    "startDate": "2027-01-04",
+    "slackChannel": "#noram-cohort-2027-01 (placeholder)",
+    "enablementContact": "NORAM Enablement (placeholder)",
+    "roles": [
+      "AE",
+      "BDR",
+      "AM",
+      "SE"
+    ],
+    "segments": [
+      "Enterprise",
+      "Mid-Market"
+    ]
+  },
+  "baseTimezone": "America/New_York",
+  "formats": {
+    "virtual": "Live, virtual",
+    "in-person": "Live, in person",
+    "hybrid": "Live, hybrid",
+    "one-to-one": "1:1",
+    "self-paced": "Self-paced"
+  },
+  "days": [
+    "2027-01-04",
+    "2027-01-05",
+    "2027-01-06",
+    "2027-01-07",
+    "2027-01-08",
+    "2027-01-11",
+    "2027-01-12",
+    "2027-01-13",
+    "2027-01-14",
+    "2027-01-15"
+  ],
+  "sessions": [
+    {
+      "id": "d1-welcome",
+      "day": 1,
+      "time": "09:00",
+      "mins": 60,
+      "title": "Welcome and cohort kickoff",
+      "summary": "Meet your cohort, the NORAM commercial leadership team and your enablement lead. Walk through the first two weeks.",
+      "format": "hybrid",
+      "where": "NORAM office or Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Log in to your laptop and join the cohort Slack channel before 09:00.",
+      "date": "2027-01-04",
+      "startUtc": "2027-01-04T14:00:00.000Z",
+      "endUtc": "2027-01-04T15:00:00.000Z"
+    },
+    {
+      "id": "d1-setup",
+      "day": 1,
+      "time": "10:15",
+      "mins": 60,
+      "title": "Laptop, accounts and tools setup",
+      "summary": "Okta, Slack, Gmail, Calendar, Salesforce and Glean, with someone on hand to fix access problems.",
+      "format": "hybrid",
+      "where": "NORAM office or Zoom",
+      "owner": "IT and NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Have your laptop and your authenticator device with you.",
+      "date": "2027-01-04",
+      "startUtc": "2027-01-04T15:15:00.000Z",
+      "endUtc": "2027-01-04T16:15:00.000Z"
+    },
+    {
+      "id": "d1-manager",
+      "day": 1,
+      "time": "11:30",
+      "mins": 45,
+      "title": "Meet your manager",
+      "summary": "Expectations, your team, and how your first 30 days will run.",
+      "format": "one-to-one",
+      "where": "Your manager sends this invite",
+      "owner": "Your manager",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Write down two questions about the team.",
+      "date": "2027-01-04",
+      "startUtc": "2027-01-04T16:30:00.000Z",
+      "endUtc": "2027-01-04T17:15:00.000Z"
+    },
+    {
+      "id": "d1-overview",
+      "day": 1,
+      "time": "13:30",
+      "mins": 60,
+      "title": "Checkout.com and NORAM commercial overview",
+      "summary": "How the company is structured, who our merchants are, and where NORAM commercial fits.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Commercial Leadership",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-04",
+      "startUtc": "2027-01-04T18:30:00.000Z",
+      "endUtc": "2027-01-04T19:30:00.000Z"
+    },
+    {
+      "id": "d1-finding",
+      "day": 1,
+      "time": "15:00",
+      "mins": 45,
+      "title": "Where to find things: Drive, Glean and Slack",
+      "summary": "Where content lives, how to search it, and which channels to join.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-04",
+      "startUtc": "2027-01-04T20:00:00.000Z",
+      "endUtc": "2027-01-04T20:45:00.000Z"
+    },
+    {
+      "id": "d2-payments101",
+      "day": 2,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Payments 101: how a card payment moves",
+      "summary": "Authorisation, clearing and settlement, and who sits at each step.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Product Academy",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Start the Payments 101 module in the LMS if you have time.",
+      "date": "2027-01-05",
+      "startUtc": "2027-01-05T15:00:00.000Z",
+      "endUtc": "2027-01-05T16:30:00.000Z"
+    },
+    {
+      "id": "d2-acquiring",
+      "day": 2,
+      "time": "13:00",
+      "mins": 90,
+      "title": "Product Academy: Acquiring",
+      "summary": "What we offer merchants on the acquiring side and how to explain it.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Product Academy",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-05",
+      "startUtc": "2027-01-05T18:00:00.000Z",
+      "endUtc": "2027-01-05T19:30:00.000Z"
+    },
+    {
+      "id": "d2-quiz",
+      "day": 2,
+      "time": "15:00",
+      "mins": 30,
+      "title": "Payments 101 quiz",
+      "summary": "A short check on today's material. Retake until you pass.",
+      "format": "self-paced",
+      "where": "LMS",
+      "owner": "Product Academy",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-05",
+      "startUtc": "2027-01-05T20:00:00.000Z",
+      "endUtc": "2027-01-05T20:30:00.000Z"
+    },
+    {
+      "id": "d3-issuing",
+      "day": 3,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Product Academy: Issuing, schemes and APMs",
+      "summary": "Issuing, card schemes and alternative payment methods in plain terms.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Product Academy",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-06",
+      "startUtc": "2027-01-06T15:00:00.000Z",
+      "endUtc": "2027-01-06T16:30:00.000Z"
+    },
+    {
+      "id": "d3-deal",
+      "day": 3,
+      "time": "13:00",
+      "mins": 60,
+      "title": "How a deal gets approved: Risk, Underwriting and Deal Management",
+      "summary": "What each team checks, how long it takes, and what you can do to speed it up.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Deal Management",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-06",
+      "startUtc": "2027-01-06T18:00:00.000Z",
+      "endUtc": "2027-01-06T19:00:00.000Z"
+    },
+    {
+      "id": "d3-salesforce",
+      "day": 3,
+      "time": "14:30",
+      "mins": 60,
+      "title": "Salesforce for commercial teams",
+      "summary": "Opportunity stages, required fields and the hygiene we expect.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Confirm you can log in to Salesforce.",
+      "date": "2027-01-06",
+      "startUtc": "2027-01-06T19:30:00.000Z",
+      "endUtc": "2027-01-06T20:30:00.000Z"
+    },
+    {
+      "id": "d4-depth1",
+      "day": 4,
+      "time": "10:00",
+      "mins": 120,
+      "title": "Sell the Checkout Way: RevWay and DEPTH, part 1",
+      "summary": "The methodology and the language we use in deals.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Read the RevWay overview in Drive.",
+      "date": "2027-01-07",
+      "startUtc": "2027-01-07T15:00:00.000Z",
+      "endUtc": "2027-01-07T17:00:00.000Z"
+    },
+    {
+      "id": "d4-depth2",
+      "day": 4,
+      "time": "13:30",
+      "mins": 90,
+      "title": "Sell the Checkout Way: DEPTH, part 2",
+      "summary": "Discovery practice in small groups.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-07",
+      "startUtc": "2027-01-07T18:30:00.000Z",
+      "endUtc": "2027-01-07T20:00:00.000Z"
+    },
+    {
+      "id": "d5-leadership",
+      "day": 5,
+      "time": "10:00",
+      "mins": 60,
+      "title": "Ask NORAM commercial leadership",
+      "summary": "Open Q&A with regional leaders.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Commercial Leadership",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Bring one question.",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T15:00:00.000Z",
+      "endUtc": "2027-01-08T16:00:00.000Z"
+    },
+    {
+      "id": "d5-track-bdr",
+      "day": 5,
+      "time": "11:30",
+      "mins": 90,
+      "title": "BDR track: outbound prospecting and sequencing",
+      "summary": "Targeting, messaging and sequence design for our merchants.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "BDR Enablement lead",
+      "roles": [
+        "BDR"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T16:30:00.000Z",
+      "endUtc": "2027-01-08T18:00:00.000Z"
+    },
+    {
+      "id": "d5-track-ae",
+      "day": 5,
+      "time": "11:30",
+      "mins": 90,
+      "title": "AE track: anatomy of a discovery call",
+      "summary": "Structure, questions and next steps on a first call.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Sales Enablement lead",
+      "roles": [
+        "AE"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T16:30:00.000Z",
+      "endUtc": "2027-01-08T18:00:00.000Z"
+    },
+    {
+      "id": "d5-track-se",
+      "day": 5,
+      "time": "11:30",
+      "mins": 90,
+      "title": "SE track: demo environment and sandbox",
+      "summary": "Get set up with the sandbox and the standard demo flow.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Solutions Engineering lead",
+      "roles": [
+        "SE"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Request sandbox access ahead of the session.",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T16:30:00.000Z",
+      "endUtc": "2027-01-08T18:00:00.000Z"
+    },
+    {
+      "id": "d5-track-am",
+      "day": 5,
+      "time": "11:30",
+      "mins": 90,
+      "title": "AM track: portfolio reviews and QBRs",
+      "summary": "How to read an account, plan growth and run a business review.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Account Management lead",
+      "roles": [
+        "AM"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T16:30:00.000Z",
+      "endUtc": "2027-01-08T18:00:00.000Z"
+    },
+    {
+      "id": "d5-retro",
+      "day": 5,
+      "time": "14:00",
+      "mins": 45,
+      "title": "Week 1 retro and week 2 preview",
+      "summary": "What worked, what is unclear, and what is next.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-08",
+      "startUtc": "2027-01-08T19:00:00.000Z",
+      "endUtc": "2027-01-08T19:45:00.000Z"
+    },
+    {
+      "id": "d6-ent-motion",
+      "day": 6,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Enterprise sales motion: buying committees, security reviews and RFPs",
+      "summary": "How long enterprise deals run and who you need in the room.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Enterprise sales leader",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "Enterprise"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-11",
+      "startUtc": "2027-01-11T15:00:00.000Z",
+      "endUtc": "2027-01-11T16:30:00.000Z"
+    },
+    {
+      "id": "d6-mm-motion",
+      "day": 6,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Mid-market sales motion: velocity, qualification and fast onboarding",
+      "summary": "Running a high-volume pipeline and getting merchants live quickly.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Mid-market sales leader",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "Mid-Market"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-11",
+      "startUtc": "2027-01-11T15:00:00.000Z",
+      "endUtc": "2027-01-11T16:30:00.000Z"
+    },
+    {
+      "id": "d6-pricing",
+      "day": 6,
+      "time": "13:00",
+      "mins": 60,
+      "title": "Pricing and packaging fundamentals",
+      "summary": "How we price, what is negotiable and who approves exceptions.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Deal Management",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-11",
+      "startUtc": "2027-01-11T18:00:00.000Z",
+      "endUtc": "2027-01-11T19:00:00.000Z"
+    },
+    {
+      "id": "d7-roleplay",
+      "day": 7,
+      "time": "10:00",
+      "mins": 120,
+      "title": "Role-play lab: first call",
+      "summary": "Practice a first call with a peer and get coaching.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "AE",
+        "BDR"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Prepare a two-minute introduction to Checkout.com.",
+      "date": "2027-01-12",
+      "startUtc": "2027-01-12T15:00:00.000Z",
+      "endUtc": "2027-01-12T17:00:00.000Z"
+    },
+    {
+      "id": "d7-se-scoping",
+      "day": 7,
+      "time": "10:00",
+      "mins": 120,
+      "title": "Technical discovery and integration scoping",
+      "summary": "Scope an integration with a mock merchant.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Solutions Engineering lead",
+      "roles": [
+        "SE"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-12",
+      "startUtc": "2027-01-12T15:00:00.000Z",
+      "endUtc": "2027-01-12T17:00:00.000Z"
+    },
+    {
+      "id": "d7-am-expansion",
+      "day": 7,
+      "time": "10:00",
+      "mins": 120,
+      "title": "Renewals and expansion plays",
+      "summary": "Spot growth in an existing merchant and plan the conversation.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Account Management lead",
+      "roles": [
+        "AM"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-12",
+      "startUtc": "2027-01-12T15:00:00.000Z",
+      "endUtc": "2027-01-12T17:00:00.000Z"
+    },
+    {
+      "id": "d8-shadow",
+      "day": 8,
+      "time": "11:00",
+      "mins": 60,
+      "title": "Shadow a live call",
+      "summary": "Sit in on a live merchant call with your buddy.",
+      "format": "one-to-one",
+      "where": "Your buddy sends this invite",
+      "owner": "Your onboarding buddy",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Ask your buddy for the call context beforehand.",
+      "date": "2027-01-13",
+      "startUtc": "2027-01-13T16:00:00.000Z",
+      "endUtc": "2027-01-13T17:00:00.000Z"
+    },
+    {
+      "id": "d9-ent-deskpricing",
+      "day": 9,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Enterprise deal desk: complex pricing and contracting",
+      "summary": "Multi-entity, multi-region deals and how they move through approvals.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Deal Management",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "Enterprise"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-14",
+      "startUtc": "2027-01-14T15:00:00.000Z",
+      "endUtc": "2027-01-14T16:30:00.000Z"
+    },
+    {
+      "id": "d9-mm-deskfast",
+      "day": 9,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Mid-market deal desk: the fast lane",
+      "summary": "Standard terms, templates and how to get a deal through in days.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "Deal Management",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "Mid-Market"
+      ],
+      "required": true,
+      "prep": "",
+      "date": "2027-01-14",
+      "startUtc": "2027-01-14T15:00:00.000Z",
+      "endUtc": "2027-01-14T16:30:00.000Z"
+    },
+    {
+      "id": "d10-cert",
+      "day": 10,
+      "time": "10:00",
+      "mins": 90,
+      "title": "Certification: Product Academy quiz and pitch",
+      "summary": "Pass the quiz and deliver a short pitch to your cohort.",
+      "format": "virtual",
+      "where": "Zoom",
+      "owner": "NORAM Enablement",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Prepare a five-minute pitch.",
+      "date": "2027-01-15",
+      "startUtc": "2027-01-15T15:00:00.000Z",
+      "endUtc": "2027-01-15T16:30:00.000Z"
+    },
+    {
+      "id": "d10-plan",
+      "day": 10,
+      "time": "14:00",
+      "mins": 45,
+      "title": "Build your 30-day plan",
+      "summary": "Agree your first targets with your manager.",
+      "format": "one-to-one",
+      "where": "Your manager sends this invite",
+      "owner": "Your manager",
+      "roles": [
+        "all"
+      ],
+      "segments": [
+        "all"
+      ],
+      "required": true,
+      "prep": "Bring notes from the last two weeks.",
+      "date": "2027-01-15",
+      "startUtc": "2027-01-15T19:00:00.000Z",
+      "endUtc": "2027-01-15T19:45:00.000Z"
+    }
+  ],
+  "milestones": {
+    "AE": {
+      "30": [
+        "Complete Product Academy certification",
+        "Run first discovery calls with a manager listening in",
+        "Get your first meetings booked and logged in Salesforce"
+      ],
+      "60": [
+        "Own a pipeline of qualified opportunities",
+        "Lead a discovery call without support",
+        "Pass a DEPTH role-play review"
+      ],
+      "90": [
+        "Close or progress your first deal to contract",
+        "Forecast your pipeline accurately",
+        "Agree your growth goals with your manager"
+      ]
+    },
+    "BDR": {
+      "30": [
+        "Complete Product Academy certification",
+        "Launch your first outbound sequences",
+        "Book your first meetings"
+      ],
+      "60": [
+        "Hit your weekly meeting target",
+        "Hand off qualified meetings to AEs with clean notes",
+        "Pass a first-call role-play review"
+      ],
+      "90": [
+        "Hit your quarterly pipeline target",
+        "Test and refine your own sequences",
+        "Agree your growth goals with your manager"
+      ]
+    },
+    "AM": {
+      "30": [
+        "Complete Product Academy certification",
+        "Review every account in your portfolio",
+        "Meet your top accounts"
+      ],
+      "60": [
+        "Run your first business reviews",
+        "Log expansion opportunities in Salesforce",
+        "Pass a renewal-conversation role-play review"
+      ],
+      "90": [
+        "Progress your first expansion",
+        "Own a renewal forecast",
+        "Agree your growth goals with your manager"
+      ]
+    },
+    "SE": {
+      "30": [
+        "Complete Product Academy certification",
+        "Deliver the standard demo in the sandbox",
+        "Shadow three live merchant calls"
+      ],
+      "60": [
+        "Run technical discovery on your own",
+        "Scope your first integration",
+        "Pass a demo review"
+      ],
+      "90": [
+        "Support deals end to end",
+        "Build one reusable demo or asset",
+        "Agree your growth goals with your manager"
+      ]
+    }
+  },
+  "preStart": [
+    "Accept the cohort calendar invite.",
+    "Confirm your laptop has arrived. Tell your manager if it has not.",
+    "Complete your People system tasks.",
+    "Join the cohort Slack channel when you receive the link.",
+    "Look up your manager and your onboarding buddy."
+  ]
+}

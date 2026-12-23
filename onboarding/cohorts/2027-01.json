@@ -1,0 +1,11 @@
+{
+  "_note": "Copy this file for each monthly cohort. Contact and channel values are placeholders.",
+  "id": "2027-01",
+  "label": "January 2027 cohort",
+  "startDate": "2027-01-04",
+  "skipDates": [],
+  "slackChannel": "#noram-cohort-2027-01 (placeholder)",
+  "enablementContact": "NORAM Enablement (placeholder)",
+  "roles": ["AE", "BDR", "AM", "SE"],
+  "segments": ["Enterprise", "Mid-Market"]
+}

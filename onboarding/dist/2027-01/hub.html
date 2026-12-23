@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NORAM new hire hub</title>
+<meta name="claude:search" content="A personalised onboarding schedule for new commercial hires. Pick a role, segment and time zone to see a day-by-day agenda with times, where to join, who runs each session and what to prepare, plus a 30/60/90 checklist and a pre-start checklist. Resembles an onboarding portal or event agenda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: cool grey ledger palette, ink text, one blue accent; segment colours are categories, not status.
+   Layout: single column up to 880px, sticky controls, day-grouped agenda with a time column. */
+:root {
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #101c2c;
+  --muted: #5a6677;
+  --line: #dde2ea;
+  --accent: #2446c9;
+  --accent-soft: #e6ebfc;
+  --ent: #0b6e5c;
+  --ent-soft: #def3ee;
+  --mm: #a24a0a;
+  --mm-soft: #fbeadb;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1520; --surface: #152031; --ink: #e8edf4; --muted: #9aa7b8; --line: #263449;
+    --accent: #8ba3ff; --accent-soft: #1d2a52; --ent: #5fd3b8; --ent-soft: #123a33; --mm: #f0a463; --mm-soft: #3d2a14;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1520; --surface: #152031; --ink: #e8edf4; --muted: #9aa7b8; --line: #263449;
+  --accent: #8ba3ff; --accent-soft: #1d2a52; --ent: #5fd3b8; --ent-soft: #123a33; --mm: #f0a463; --mm-soft: #3d2a14;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--font-body); }
+h1, h2, h3, p { margin: 0; text-wrap: balance; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 20px; }
+header .eyebrow { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+header h1 { font-size: 28px; font-weight: 600; margin-top: 4px; }
+header p { color: var(--muted); margin-top: 4px; }
+
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.controls label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+select, input[type="date"] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.status { background: var(--accent); color: #fff; border-radius: 10px; padding: 18px 20px; display: grid; gap: 6px; }
+:root[data-theme="dark"] .status { color: #0d1520; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .status { color: #0d1520; } }
+.status .label { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.status .big { font-size: 22px; font-weight: 600; }
+.status .sub { opacity: .92; }
+
+nav.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav.tabs button { font: 500 14px var(--font-body); background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 10px 14px; cursor: pointer; white-space: nowrap; }
+nav.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.week { display: grid; gap: 16px; }
+.week > h2 { font: 500 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.day.today { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.day.past { opacity: .6; }
+.day > h3 { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 12px 16px; font-size: 15px; font-weight: 600; background: var(--bg); border-bottom: 1px solid var(--line); }
+.day > h3 .dn { font: 500 12px var(--font-mono); color: var(--muted); font-weight: 500; }
+.day .tag-today { font: 500 11px var(--font-mono); background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 99px; margin-left: 8px; }
+:root[data-theme="dark"] .tag-today { color: #0d1520; }
+.session { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px 16px; border-top: 1px solid var(--line); }
+.session:first-of-type { border-top: 0; }
+.time { font: 500 13px/1.4 var(--font-mono); font-variant-numeric: tabular-nums; }
+.time small { display: block; color: var(--muted); font-weight: 400; }
+.session h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.session .summary { color: var(--muted); margin-top: 2px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+.meta span b { font-weight: 500; color: var(--muted); }
+.prep { margin-top: 8px; font-size: 13px; background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.pill { font: 500 11px var(--font-mono); padding: 2px 8px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+.pill.ent { background: var(--ent-soft); border-color: transparent; color: var(--ent); }
+.pill.mm { background: var(--mm-soft); border-color: transparent; color: var(--mm); }
+.pill.role { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; }
+.card h2 { font-size: 17px; font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.check { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; }
+.check input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--accent); }
+.check label { cursor: pointer; }
+.check input:checked + label { color: var(--muted); text-decoration: line-through; }
+.note { color: var(--muted); font-size: 13px; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+dt { color: var(--muted); } dd { margin: 0; }
+.empty { color: var(--muted); padding: 24px 0; }
+@media (max-width: 560px) {
+  .session { grid-template-columns: 1fr; gap: 6px; }
+  .time small { display: inline; margin-left: 6px; }
+  header h1 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) { nav.tabs button { transition: color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="cohort-eyebrow"></div>
+    <h1>Your onboarding schedule</h1>
+    <p>Choose your role, segment and time zone. The page shows only the sessions meant for you.</p>
+  </header>
+
+  <section class="controls" aria-label="Your track">
+    <label>Role<select id="role"></select></label>
+    <label>Segment<select id="segment"></select></label>
+    <label>Time zone<select id="tz"></select></label>
+    <label>Preview as date<input type="date" id="preview"></label>
+  </section>
+
+  <section class="status" id="status" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-schedule" data-tab="schedule">Schedule</button>
+    <button role="tab" id="tab-milestones" data-tab="milestones">30/60/90</button>
+    <button role="tab" id="tab-prestart" data-tab="prestart">Before day 1</button>
+    <button role="tab" id="tab-help" data-tab="help">Who to ask</button>
+  </nav>
+
+  <main id="view"></main>
+</div>
+
+<script>
+const DATA = {"cohort":{"id":"2027-01","label":"January 2027 cohort","startDate":"2027-01-04","slackChannel":"#noram-cohort-2027-01 (placeholder)","enablementContact":"NORAM Enablement (placeholder)","roles":["AE","BDR","AM","SE"],"segments":["Enterprise","Mid-Market"]},"baseTimezone":"America/New_York","formats":{"virtual":"Live, virtual","in-person":"Live, in person","hybrid":"Live, hybrid","one-to-one":"1:1","self-paced":"Self-paced"},"days":["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-11","2027-01-12","2027-01-13","2027-01-14","2027-01-15"],"sessions":[{"id":"d1-welcome","day":1,"time":"09:00","mins":60,"title":"Welcome and cohort kickoff","summary":"Meet your cohort, the NORAM commercial leadership team and your enablement lead. Walk through the first two weeks.","format":"hybrid","where":"NORAM office or Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"Log in to your laptop and join the cohort Slack channel before 09:00.","date":"2027-01-04","startUtc":"2027-01-04T14:00:00.000Z","endUtc":"2027-01-04T15:00:00.000Z"},{"id":"d1-setup","day":1,"time":"10:15","mins":60,"title":"Laptop, accounts and tools setup","summary":"Okta, Slack, Gmail, Calendar, Salesforce and Glean, with someone on hand to fix access problems.","format":"hybrid","where":"NORAM office or Zoom","owner":"IT and NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"Have your laptop and your authenticator device with you.","date":"2027-01-04","startUtc":"2027-01-04T15:15:00.000Z","endUtc":"2027-01-04T16:15:00.000Z"},{"id":"d1-manager","day":1,"time":"11:30","mins":45,"title":"Meet your manager","summary":"Expectations, your team, and how your first 30 days will run.","format":"one-to-one","where":"Your manager sends this invite","owner":"Your manager","roles":["all"],"segments":["all"],"required":true,"prep":"Write down two questions about the team.","date":"2027-01-04","startUtc":"2027-01-04T16:30:00.000Z","endUtc":"2027-01-04T17:15:00.000Z"},{"id":"d1-overview","day":1,"time":"13:30","mins":60,"title":"Checkout.com and NORAM commercial overview","summary":"How the company is structured, who our merchants are, and where NORAM commercial fits.","format":"virtual","where":"Zoom","owner":"NORAM Commercial Leadership","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-04","startUtc":"2027-01-04T18:30:00.000Z","endUtc":"2027-01-04T19:30:00.000Z"},{"id":"d1-finding","day":1,"time":"15:00","mins":45,"title":"Where to find things: Drive, Glean and Slack","summary":"Where content lives, how to search it, and which channels to join.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-04","startUtc":"2027-01-04T20:00:00.000Z","endUtc":"2027-01-04T20:45:00.000Z"},{"id":"d2-payments101","day":2,"time":"10:00","mins":90,"title":"Payments 101: how a card payment moves","summary":"Authorisation, clearing and settlement, and who sits at each step.","format":"virtual","where":"Zoom","owner":"Product Academy","roles":["all"],"segments":["all"],"required":true,"prep":"Start the Payments 101 module in the LMS if you have time.","date":"2027-01-05","startUtc":"2027-01-05T15:00:00.000Z","endUtc":"2027-01-05T16:30:00.000Z"},{"id":"d2-acquiring","day":2,"time":"13:00","mins":90,"title":"Product Academy: Acquiring","summary":"What we offer merchants on the acquiring side and how to explain it.","format":"virtual","where":"Zoom","owner":"Product Academy","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-05","startUtc":"2027-01-05T18:00:00.000Z","endUtc":"2027-01-05T19:30:00.000Z"},{"id":"d2-quiz","day":2,"time":"15:00","mins":30,"title":"Payments 101 quiz","summary":"A short check on today's material. Retake until you pass.","format":"self-paced","where":"LMS","owner":"Product Academy","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-05","startUtc":"2027-01-05T20:00:00.000Z","endUtc":"2027-01-05T20:30:00.000Z"},{"id":"d3-issuing","day":3,"time":"10:00","mins":90,"title":"Product Academy: Issuing, schemes and APMs","summary":"Issuing, card schemes and alternative payment methods in plain terms.","format":"virtual","where":"Zoom","owner":"Product Academy","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-06","startUtc":"2027-01-06T15:00:00.000Z","endUtc":"2027-01-06T16:30:00.000Z"},{"id":"d3-deal","day":3,"time":"13:00","mins":60,"title":"How a deal gets approved: Risk, Underwriting and Deal Management","summary":"What each team checks, how long it takes, and what you can do to speed it up.","format":"virtual","where":"Zoom","owner":"Deal Management","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-06","startUtc":"2027-01-06T18:00:00.000Z","endUtc":"2027-01-06T19:00:00.000Z"},{"id":"d3-salesforce","day":3,"time":"14:30","mins":60,"title":"Salesforce for commercial teams","summary":"Opportunity stages, required fields and the hygiene we expect.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"Confirm you can log in to Salesforce.","date":"2027-01-06","startUtc":"2027-01-06T19:30:00.000Z","endUtc":"2027-01-06T20:30:00.000Z"},{"id":"d4-depth1","day":4,"time":"10:00","mins":120,"title":"Sell the Checkout Way: RevWay and DEPTH, part 1","summary":"The methodology and the language we use in deals.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"Read the RevWay overview in Drive.","date":"2027-01-07","startUtc":"2027-01-07T15:00:00.000Z","endUtc":"2027-01-07T17:00:00.000Z"},{"id":"d4-depth2","day":4,"time":"13:30","mins":90,"title":"Sell the Checkout Way: DEPTH, part 2","summary":"Discovery practice in small groups.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-07","startUtc":"2027-01-07T18:30:00.000Z","endUtc":"2027-01-07T20:00:00.000Z"},{"id":"d5-leadership","day":5,"time":"10:00","mins":60,"title":"Ask NORAM commercial leadership","summary":"Open Q&A with regional leaders.","format":"virtual","where":"Zoom","owner":"NORAM Commercial Leadership","roles":["all"],"segments":["all"],"required":true,"prep":"Bring one question.","date":"2027-01-08","startUtc":"2027-01-08T15:00:00.000Z","endUtc":"2027-01-08T16:00:00.000Z"},{"id":"d5-track-bdr","day":5,"time":"11:30","mins":90,"title":"BDR track: outbound prospecting and sequencing","summary":"Targeting, messaging and sequence design for our merchants.","format":"virtual","where":"Zoom","owner":"BDR Enablement lead","roles":["BDR"],"segments":["all"],"required":true,"prep":"","date":"2027-01-08","startUtc":"2027-01-08T16:30:00.000Z","endUtc":"2027-01-08T18:00:00.000Z"},{"id":"d5-track-ae","day":5,"time":"11:30","mins":90,"title":"AE track: anatomy of a discovery call","summary":"Structure, questions and next steps on a first call.","format":"virtual","where":"Zoom","owner":"Sales Enablement lead","roles":["AE"],"segments":["all"],"required":true,"prep":"","date":"2027-01-08","startUtc":"2027-01-08T16:30:00.000Z","endUtc":"2027-01-08T18:00:00.000Z"},{"id":"d5-track-se","day":5,"time":"11:30","mins":90,"title":"SE track: demo environment and sandbox","summary":"Get set up with the sandbox and the standard demo flow.","format":"virtual","where":"Zoom","owner":"Solutions Engineering lead","roles":["SE"],"segments":["all"],"required":true,"prep":"Request sandbox access ahead of the session.","date":"2027-01-08","startUtc":"2027-01-08T16:30:00.000Z","endUtc":"2027-01-08T18:00:00.000Z"},{"id":"d5-track-am","day":5,"time":"11:30","mins":90,"title":"AM track: portfolio reviews and QBRs","summary":"How to read an account, plan growth and run a business review.","format":"virtual","where":"Zoom","owner":"Account Management lead","roles":["AM"],"segments":["all"],"required":true,"prep":"","date":"2027-01-08","startUtc":"2027-01-08T16:30:00.000Z","endUtc":"2027-01-08T18:00:00.000Z"},{"id":"d5-retro","day":5,"time":"14:00","mins":45,"title":"Week 1 retro and week 2 preview","summary":"What worked, what is unclear, and what is next.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-08","startUtc":"2027-01-08T19:00:00.000Z","endUtc":"2027-01-08T19:45:00.000Z"},{"id":"d6-ent-motion","day":6,"time":"10:00","mins":90,"title":"Enterprise sales motion: buying committees, security reviews and RFPs","summary":"How long enterprise deals run and who you need in the room.","format":"virtual","where":"Zoom","owner":"Enterprise sales leader","roles":["all"],"segments":["Enterprise"],"required":true,"prep":"","date":"2027-01-11","startUtc":"2027-01-11T15:00:00.000Z","endUtc":"2027-01-11T16:30:00.000Z"},{"id":"d6-mm-motion","day":6,"time":"10:00","mins":90,"title":"Mid-market sales motion: velocity, qualification and fast onboarding","summary":"Running a high-volume pipeline and getting merchants live quickly.","format":"virtual","where":"Zoom","owner":"Mid-market sales leader","roles":["all"],"segments":["Mid-Market"],"required":true,"prep":"","date":"2027-01-11","startUtc":"2027-01-11T15:00:00.000Z","endUtc":"2027-01-11T16:30:00.000Z"},{"id":"d6-pricing","day":6,"time":"13:00","mins":60,"title":"Pricing and packaging fundamentals","summary":"How we price, what is negotiable and who approves exceptions.","format":"virtual","where":"Zoom","owner":"Deal Management","roles":["all"],"segments":["all"],"required":true,"prep":"","date":"2027-01-11","startUtc":"2027-01-11T18:00:00.000Z","endUtc":"2027-01-11T19:00:00.000Z"},{"id":"d7-roleplay","day":7,"time":"10:00","mins":120,"title":"Role-play lab: first call","summary":"Practice a first call with a peer and get coaching.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["AE","BDR"],"segments":["all"],"required":true,"prep":"Prepare a two-minute introduction to Checkout.com.","date":"2027-01-12","startUtc":"2027-01-12T15:00:00.000Z","endUtc":"2027-01-12T17:00:00.000Z"},{"id":"d7-se-scoping","day":7,"time":"10:00","mins":120,"title":"Technical discovery and integration scoping","summary":"Scope an integration with a mock merchant.","format":"virtual","where":"Zoom","owner":"Solutions Engineering lead","roles":["SE"],"segments":["all"],"required":true,"prep":"","date":"2027-01-12","startUtc":"2027-01-12T15:00:00.000Z","endUtc":"2027-01-12T17:00:00.000Z"},{"id":"d7-am-expansion","day":7,"time":"10:00","mins":120,"title":"Renewals and expansion plays","summary":"Spot growth in an existing merchant and plan the conversation.","format":"virtual","where":"Zoom","owner":"Account Management lead","roles":["AM"],"segments":["all"],"required":true,"prep":"","date":"2027-01-12","startUtc":"2027-01-12T15:00:00.000Z","endUtc":"2027-01-12T17:00:00.000Z"},{"id":"d8-shadow","day":8,"time":"11:00","mins":60,"title":"Shadow a live call","summary":"Sit in on a live merchant call with your buddy.","format":"one-to-one","where":"Your buddy sends this invite","owner":"Your onboarding buddy","roles":["all"],"segments":["all"],"required":true,"prep":"Ask your buddy for the call context beforehand.","date":"2027-01-13","startUtc":"2027-01-13T16:00:00.000Z","endUtc":"2027-01-13T17:00:00.000Z"},{"id":"d9-ent-deskpricing","day":9,"time":"10:00","mins":90,"title":"Enterprise deal desk: complex pricing and contracting","summary":"Multi-entity, multi-region deals and how they move through approvals.","format":"virtual","where":"Zoom","owner":"Deal Management","roles":["all"],"segments":["Enterprise"],"required":true,"prep":"","date":"2027-01-14","startUtc":"2027-01-14T15:00:00.000Z","endUtc":"2027-01-14T16:30:00.000Z"},{"id":"d9-mm-deskfast","day":9,"time":"10:00","mins":90,"title":"Mid-market deal desk: the fast lane","summary":"Standard terms, templates and how to get a deal through in days.","format":"virtual","where":"Zoom","owner":"Deal Management","roles":["all"],"segments":["Mid-Market"],"required":true,"prep":"","date":"2027-01-14","startUtc":"2027-01-14T15:00:00.000Z","endUtc":"2027-01-14T16:30:00.000Z"},{"id":"d10-cert","day":10,"time":"10:00","mins":90,"title":"Certification: Product Academy quiz and pitch","summary":"Pass the quiz and deliver a short pitch to your cohort.","format":"virtual","where":"Zoom","owner":"NORAM Enablement","roles":["all"],"segments":["all"],"required":true,"prep":"Prepare a five-minute pitch.","date":"2027-01-15","startUtc":"2027-01-15T15:00:00.000Z","endUtc":"2027-01-15T16:30:00.000Z"},{"id":"d10-plan","day":10,"time":"14:00","mins":45,"title":"Build your 30-day plan","summary":"Agree your first targets with your manager.","format":"one-to-one","where":"Your manager sends this invite","owner":"Your manager","roles":["all"],"segments":["all"],"required":true,"prep":"Bring notes from the last two weeks.","date":"2027-01-15","startUtc":"2027-01-15T19:00:00.000Z","endUtc":"2027-01-15T19:45:00.000Z"}],"milestones":{"AE":{"30":["Complete Product Academy certification","Run first discovery calls with a manager listening in","Get your first meetings booked and logged in Salesforce"],"60":["Own a pipeline of qualified opportunities","Lead a discovery call without support","Pass a DEPTH role-play review"],"90":["Close or progress your first deal to contract","Forecast your pipeline accurately","Agree your growth goals with your manager"]},"BDR":{"30":["Complete Product Academy certification","Launch your first outbound sequences","Book your first meetings"],"60":["Hit your weekly meeting target","Hand off qualified meetings to AEs with clean notes","Pass a first-call role-play review"],"90":["Hit your quarterly pipeline target","Test and refine your own sequences","Agree your growth goals with your manager"]},"AM":{"30":["Complete Product Academy certification","Review every account in your portfolio","Meet your top accounts"],"60":["Run your first business reviews","Log expansion opportunities in Salesforce","Pass a renewal-conversation role-play review"],"90":["Progress your first expansion","Own a renewal forecast","Agree your growth goals with your manager"]},"SE":{"30":["Complete Product Academy certification","Deliver the standard demo in the sandbox","Shadow three live merchant calls"],"60":["Run technical discovery on your own","Scope your first integration","Pass a demo review"],"90":["Support deals end to end","Build one reusable demo or asset","Agree your growth goals with your manager"]}},"preStart":["Accept the cohort calendar invite.","Confirm your laptop has arrived. Tell your manager if it has not.","Complete your People system tasks.","Join the cohort Slack channel when you receive the link.","Look up your manager and your onboarding buddy."]};
+
+const TZS = [
+  ['America/New_York', 'Eastern (ET)'], ['America/Chicago', 'Central (CT)'],
+  ['America/Denver', 'Mountain (MT)'], ['America/Los_Angeles', 'Pacific (PT)'],
+  ['America/Toronto', 'Toronto'], ['America/Vancouver', 'Vancouver']
+];
+const BASE = DATA.baseTimezone;
+const $ = id => document.getElementById(id);
+let state = { role: DATA.cohort.roles[0], segment: DATA.cohort.segments[0], tz: BASE, tab: 'schedule', preview: '', done: {} };
+
+function save() { try { window.claude?.hot?.snapshot?.(() => state); } catch {} try { localStorage.setItem('hub-' + DATA.cohort.id, JSON.stringify(state)); } catch {} }
+function load(seed) {
+  let s = seed;
+  if (!s) { try { s = JSON.parse(localStorage.getItem('hub-' + DATA.cohort.id) || 'null'); } catch {} }
+  if (s && typeof s === 'object') state = { ...state, ...s };
+}
+
+const fmtDay = (iso, opts) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...opts }).format(new Date(iso + 'T12:00:00Z'));
+const fmtTime = (iso, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' }).format(new Date(iso));
+const tzAbbr = (iso, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'short' }).formatToParts(new Date(iso)).find(p => p.type === 'timeZoneName')?.value ?? '';
+const todayIn = tz => new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date());
+
+function mine() {
+  return DATA.sessions.filter(s =>
+    (s.roles.includes('all') || s.roles.includes(state.role)) &&
+    (s.segments.includes('all') || s.segments.includes(state.segment)));
+}
+function dayNo(date) { return DATA.days.indexOf(date) + 1; }
+
+function renderStatus(list) {
+  const el = $('status');
+  const first = list[0], last = list[list.length - 1];
+  const today = state.preview || todayIn(BASE);
+  const now = state.preview ? new Date(state.preview + 'T00:00:00Z').getTime() : Date.now();
+  let label, big, sub = '';
+  if (today < first.date) {
+    const diff = Math.round((new Date(first.date) - new Date(today)) / 864e5);
+    label = 'Starting soon';
+    big = `Your first day is ${fmtDay(first.date, { weekday: 'long', month: 'long', day: 'numeric' })}`;
+    sub = `${diff} day${diff === 1 ? '' : 's'} to go. Day 1 starts at ${fmtTime(first.startUtc, state.tz)} ${tzAbbr(first.startUtc, state.tz)}: ${first.title}, ${first.where}.`;
+  } else if (today > last.date) {
+    label = 'Programme complete'; big = 'You have finished the formal programme'; sub = 'Use the 30/60/90 tab to track your first three months.';
+  } else {
+    const next = list.find(s => new Date(s.endUtc).getTime() > now);
+    label = `Day ${dayNo(today) || '–'} of ${DATA.days.length}`;
+    if (list.some(s => s.date === today)) {
+      big = next && next.date === today ? `Next: ${next.title}` : 'No more sessions today';
+      if (next && next.date === today) sub = `${fmtTime(next.startUtc, state.tz)} ${tzAbbr(next.startUtc, state.tz)} · ${next.where}`;
+    } else { big = 'No sessions today'; sub = next ? `Next: ${next.title} on ${fmtDay(next.date, { weekday: 'long', month: 'short', day: 'numeric' })}` : ''; }
+  }
+  el.innerHTML = `<div class="label">${label}</div><div class="big">${big}</div><div class="sub">${sub}</div>`;
+}
+
+function sessionHtml(s) {
+  const roleSpecific = !s.roles.includes('all');
+  const segSpecific = !s.segments.includes('all');
+  const pills = [
+    `<span class="pill">${DATA.formats[s.format] ?? s.format}</span>`,
+    segSpecific ? `<span class="pill ${s.segments[0] === 'Enterprise' ? 'ent' : 'mm'}">${s.segments.join(', ')} only</span>` : '',
+    roleSpecific ? `<span class="pill role">${s.roles.join(', ')} only</span>` : ''
+  ].join('');
+  const abbr = tzAbbr(s.startUtc, state.tz);
+  return `<article class="session">
+    <div class="time">${fmtTime(s.startUtc, state.tz)}<small>${s.mins} min · ${abbr}</small></div>
+    <div>
+      <div class="pills">${pills}</div>
+      <h4>${s.title}</h4>
+      <p class="summary">${s.summary}</p>
+      <div class="meta"><span><b>Where</b> ${s.where}</span><span><b>Run by</b> ${s.owner}</span></div>
+      ${s.prep ? `<div class="prep"><b>Prep:</b> ${s.prep}</div>` : ''}
+    </div></article>`;
+}
+
+function renderSchedule(list) {
+  const today = state.preview || todayIn(BASE);
+  const byDate = {};
+  list.forEach(s => (byDate[s.date] ??= []).push(s));
+  const dates = Object.keys(byDate).sort();
+  if (!dates.length) return '<p class="empty">No sessions for this selection.</p>';
+  const weeks = [];
+  dates.forEach(d => { const n = Math.ceil(dayNo(d) / 5); (weeks[n - 1] ??= []).push(d); });
+  return weeks.map((w, i) => `<section class="week"><h2>Week ${i + 1}</h2>${w.map(d => {
+    const cls = d === today ? 'today' : d < today ? 'past' : '';
+    return `<div class="day ${cls}"><h3><span>${fmtDay(d, { weekday: 'long', month: 'long', day: 'numeric' })}${d === today ? '<span class="tag-today">Today</span>' : ''}</span><span class="dn">Day ${dayNo(d)}</span></h3>${byDate[d].map(sessionHtml).join('')}</div>`;
+  }).join('')}</section>`).join('');
+}
+
+function checklist(key, items) {
+  return items.map((t, i) => {
+    const id = `ck-${key}-${i}`;
+    return `<div class="check"><input type="checkbox" id="${id}" data-key="${id}"${state.done[id] ? ' checked' : ''}><label for="${id}">${t}</label></div>`;
+  }).join('');
+}
+
+function renderTab(list) {
+  const v = $('view');
+  if (state.tab === 'schedule') v.innerHTML = renderSchedule(list);
+  else if (state.tab === 'milestones') {
+    const m = DATA.milestones[state.role] ?? {};
+    v.innerHTML = `<div class="cols">${['30', '60', '90'].map(k => `<section class="card"><h2>By day ${k}</h2>${checklist(state.role + k, m[k] ?? [])}</section>`).join('')}</div>
+      <p class="note" style="margin-top:12px">Milestones for ${state.role}. Ticks are saved in this browser only. Your manager sets your final targets in the day 10 session.</p>`;
+  } else if (state.tab === 'prestart') {
+    v.innerHTML = `<section class="card"><h2>Before your first day</h2>${checklist('pre', DATA.preStart)}</section>`;
+  } else {
+    v.innerHTML = `<section class="card"><h2>Who to ask</h2><dl>
+      <dt>Your cohort</dt><dd>${DATA.cohort.slackChannel}</dd>
+      <dt>Programme questions</dt><dd>${DATA.cohort.enablementContact}</dd>
+      <dt>Your manager</dt><dd>Sends your 1:1 invites</dd>
+      <dt>Your buddy</dt><dd>Sends your shadowing invite</dd>
+      <dt>Access or laptop</dt><dd>IT, in the first session on day 1</dd></dl>
+      <p class="note">Calendar invites arrive from the cohort calendar. If a session on this page is missing from your calendar, tell the enablement team.</p></section>`;
+  }
+  v.querySelectorAll('input[data-key]').forEach(c => c.addEventListener('change', () => { state.done[c.dataset.key] = c.checked; save(); renderTab(list); }));
+}
+
+function render() {
+  const list = mine();
+  $('cohort-eyebrow').textContent = `${DATA.cohort.label} · Starts ${fmtDay(DATA.cohort.startDate, { month: 'long', day: 'numeric', year: 'numeric' })}`;
+  renderStatus(list);
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
+  renderTab(list);
+}
+
+function start(seed) {
+  load(seed);
+  const fill = (id, opts, val) => { $(id).innerHTML = opts.map(([v, l]) => `<option value="${v}">${l}</option>`).join(''); $(id).value = val; };
+  fill('role', DATA.cohort.roles.map(r => [r, r]), state.role);
+  fill('segment', DATA.cohort.segments.map(r => [r, r]), state.segment);
+  fill('tz', TZS, state.tz);
+  $('preview').value = state.preview;
+  [['role', 'role'], ['segment', 'segment'], ['tz', 'tz']].forEach(([id, k]) => $(id).addEventListener('change', e => { state[k] = e.target.value; save(); render(); }));
+  $('preview').addEventListener('change', e => { state.preview = e.target.value; save(); render(); });
+  document.querySelectorAll('nav.tabs button').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; save(); render(); }));
+  render();
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
