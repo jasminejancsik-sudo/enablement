@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates ./noram-passport with the January 2027 schedule, a roster importer and the passport page.
+# Creates ./noram-passport with the January 2027 schedule, a roster importer and the Checkout.com-branded passport page.
 # Usage:  bash passport-scaffold.sh [target-dir]      Needs Node 18+ to run the project (not to create it).
 set -euo pipefail
 target="${1:-noram-passport}"
@@ -36,7 +36,7 @@ Columns (header names are case-insensitive): first name, last name, work email, 
 ## Before real hires go in
 - Real rosters are personal data. They are gitignored, and the build only embeds a roster when the cohort file says `"dummy": true`.
 - The view switch in the page is a layout preview, not a login. Host it behind company sign-in before using real data.
-- Branding tokens in `web/hub.template.html` are placeholders until the Checkout.com guidelines are applied.
+- Branding: colours, fonts, shapes, status words and the logo follow the Checkout master-brand design system and its accessibility rules. The full guidelines are on brand.checkout.com (sign-in needed). Check `web/hub.template.html` against them before a wider launch.
 
 ## Where things come from
 - `data/schedule.json`: January 2027 sheet plus the East Coast E-Learnings, West Coast E-Learnings and NORAM Enablement calendars. West e-learning runs the afternoon before East on purpose, so West hires finish it before the live session.
@@ -956,64 +956,110 @@ write 'web/hub.template.html' <<'EOF_PASSPORT_13'
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NORAM onboarding passport</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* BRAND PLACEHOLDERS: replace these tokens, the font stack and the logo slot with the Checkout.com brand guidelines. */
+/* Checkout.com master brand: values from the Checkout master-brand design system (brand.css) and the Brand and accessibility page.
+   Full guidelines live on brand.checkout.com (Frontify, SSO). Check this file against them before a wider launch.
+   Layout: single 840px column, off-white page, white 12px cards, mono uppercase headings (written in sentence case, capitalised by CSS). */
 :root {
-  --bg: #f4f5f7; --surface: #ffffff; --ink: #0e1726; --muted: #5b6676; --line: #dde1e8;
-  --brand: #1a3cff; --brand-ink: #ffffff; --brand-soft: #e8ecff; --stamp: #0b7a5b; --warn: #a15c07;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --bg: #F4F2F2; --surface: #FFFFFF; --ink: #272932; --muted: #5C5B61; --line: #E8E6E6; --line-strong: #D7D3D3;
+  --blue: #186AFF;        /* Blue 1: fills, white text on it is 4.6:1 */
+  --blue-ink: #0F44A3;    /* deeper blue for blue TEXT on light, where Blue 1 fails AA (brand rule: change only the failing colour) */
+  --blue-soft: #CFE5FF;   /* Blue 5 */
+  --on-blue: #FFFFFF;
+  --ok-bg: #EEFFCC; --ok-text: #224D00; --pending-bg: #FFC8B2; --pending-text: #661D00;
+  --mono: 'Roboto Mono', 'SFMono-Regular', Consolas, 'Courier New', monospace;
+  --sans: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --cko-module: #186AFF; --cko-symbol: #FFFFFF; --cko-word: #272932;
   color-scheme: light;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #181818; --surface: #22242A; --ink: #FFFFFF; --muted: #9CA3AF; --line: #2E3036; --line-strong: #3C3F47;
+    --blue-ink: #70B2FF; --blue-soft: #1B2A4A; --ok-bg: #1F2E0A; --ok-text: #D4FF80; --cko-word: #FFFFFF; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #181818; --surface: #22242A; --ink: #FFFFFF; --muted: #9CA3AF; --line: #2E3036; --line-strong: #3C3F47;
+  --blue-ink: #70B2FF; --blue-soft: #1B2A4A; --ok-bg: #1F2E0A; --ok-text: #D4FF80; --cko-word: #FFFFFF; color-scheme: dark;
+}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--font); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.55 var(--sans); }
 h1, h2, h3, p { margin: 0; }
-.wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px 64px; display: grid; gap: 16px; }
+h1 { font: 700 21.9px/1.1 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+h2 { font: 700 16px var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+a { color: var(--blue-ink); font-weight: 700; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+.wrap { max-width: 840px; margin: 0 auto; padding: 20px 16px 64px; display: grid; gap: 16px; }
 .top { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.logo { font: 600 13px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); } /* logo slot */
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-.seg button { font: inherit; border: 0; background: none; padding: 7px 14px; cursor: pointer; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
-.banner { background: #fff7e6; border: 1px solid #f0d9a8; color: var(--warn); border-radius: 8px; padding: 8px 12px; font-size: 13px; }
+.logo svg { height: 28px; width: auto; display: block; }
+.title p { color: var(--muted); margin-top: 4px; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 999px; overflow: hidden; background: var(--surface); }
+.seg button { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 0; background: none; padding: 8px 14px; cursor: pointer; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
+.banner { background: var(--pending-bg); color: var(--pending-text); border-radius: 8px; padding: 10px 14px; font-size: 13px; }
+:root[data-theme="dark"] .banner { background: #3A1F14; color: #FFC8B2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .banner { background: #3A1F14; color: #FFC8B2; } }
 .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
-.bar label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
-select, input[type="date"] { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
-button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-.pass { background: var(--brand); color: var(--brand-ink); border-radius: 12px; padding: 16px 20px; display: grid; gap: 4px; }
-.pass .k { font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
-.pass .t { font-size: 20px; font-weight: 600; }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-.tabs button { font: 500 14px var(--font); border: 0; border-bottom: 2px solid transparent; background: none; padding: 9px 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
-.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
-.page { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: grid; gap: 14px; }
-.id { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; }
-.id div span { display: block; font-size: 12px; color: var(--muted); }
-.day { border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 8px; }
-.day h3 { font-size: 14px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.block { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
-.block small { color: var(--muted); display: block; }
-.mono { font-family: var(--mono); font-size: 12px; }
+.bar label { display: grid; gap: 4px; font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+select, input[type="date"] { font: 14px var(--sans); padding: 8px 10px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 0; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--blue-ink); outline-offset: 2px; }
+.pass { background: var(--blue); color: var(--on-blue); border-radius: 12px; padding: 18px 22px; display: grid; gap: 4px; }
+.pass .k { font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.pass .t { font: 700 18px/1.2 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line-strong); overflow-x: auto; }
+.tabs button { font: 700 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; border: 0; border-bottom: 2px solid transparent; background: none; padding: 10px 14px; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blue); }
+.page { background: var(--surface); border-radius: 12px; padding: 20px 22px; display: grid; gap: 14px; }
+.id { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 24px; }
+.id div span { display: block; font: 700 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.day { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 10px; }
+.day h3 { font: 500 14.5px var(--sans); }
+.block { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+.block small { color: var(--muted); display: block; font-size: 12px; }
+.mono { font: 700 11px var(--mono); letter-spacing: .05em; }
 ul.courses { margin: 4px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; }
-.stamp { width: 54px; height: 54px; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; font: 600 10px var(--mono); color: var(--line); text-align: center; line-height: 1.1; }
-.stamp.earned { border: 3px double var(--stamp); color: var(--stamp); transform: rotate(-8deg); }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { font-size: 12px; color: var(--muted); font-weight: 500; }
-.meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 80px; }
-.meter i { display: block; height: 100%; background: var(--stamp); }
+.stamp { width: 56px; height: 56px; border-radius: 50%; border: 2px dashed var(--line-strong); display: grid; place-items: center; font: 700 10px var(--mono); letter-spacing: .05em; color: var(--muted); text-align: center; }
+.stamp.earned { border: 3px double var(--ok-text); background: var(--ok-bg); color: var(--ok-text); transform: rotate(-8deg); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; font-weight: 700; padding: 8px 10px 8px 0; border-bottom: 1.5px solid var(--ink); }
+td { text-align: left; padding: 9px 10px 9px 0; border-bottom: .5px solid var(--line-strong); vertical-align: top; }
+.meter { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; min-width: 80px; margin-top: 4px; }
+.meter i { display: block; height: 100%; background: var(--blue); }
 .tbl { overflow-x: auto; }
-.pill { font: 500 11px var(--mono); padding: 2px 8px; border-radius: 99px; background: var(--brand-soft); color: var(--brand); }
 .muted { color: var(--muted); }
 @media (max-width: 560px) { .block { grid-template-columns: 1fr; } }
 </style>
+
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="logo">Checkout.com · NORAM Enablement</div>
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 143 24" fill="none" role="img" aria-label="Checkout.com">
+<path class="cko-module" d="M21.0909 0H2.90909C1.30909 0 0 1.30909 0 2.90909V21.0909C0 22.6909 1.30909 24 2.90909 24H21.0909C22.6909 24 24 22.6909 24 21.0909V2.90909C24 1.30909 22.6909 0 21.0909 0Z" fill="var(--cko-module, #186AFF)"/>
+<path class="cko-symbol" d="M14.2547 12.1819C14.1678 12.0077 14.1629 11.8941 14.2547 11.7092L17.8911 5.49098C18.0729 5.16371 17.8547 4.69098 17.4183 4.69098H9.34561C9.16379 4.69098 9.00954 4.78016 8.90925 4.94552L4.83652 11.6728C4.73933 11.8392 4.74288 12.0523 4.83652 12.2182L8.90925 18.9455C8.99888 19.1113 9.14809 19.2001 9.34561 19.2001H17.4183C17.8183 19.2001 18.0729 18.7637 17.8911 18.4001L14.2547 12.1819ZM16.0365 6.0728L13.382 10.6183L10.7274 6.0728H16.0365ZM6.29107 12.0001L9.41834 6.76371L12.4729 12.0001L9.41834 17.2364L6.29107 12.0001ZM10.7638 17.9273L13.4183 13.3819L16.0729 17.9273H10.7638Z" fill="var(--cko-symbol, #FFFFFF)"/>
+<g class="cko-word" fill="var(--cko-word, #272932)">
+<path d="M36.1708 7.35574C37.7858 7.35574 38.8309 8.11853 39.3659 9.68778L39.4071 9.80851L41.5151 9.24495L41.4822 9.11462C40.8544 6.62172 38.9187 5.19168 36.1717 5.19133C34.5559 5.16966 33.0437 5.77584 31.9316 6.88984C30.696 8.12705 30.057 9.86107 30.0838 11.9008C30.057 13.9442 30.696 15.6785 31.9316 16.9158C33.0271 18.0131 34.5044 18.6146 36.0973 18.6146C36.1218 18.6146 36.1463 18.6146 36.1708 18.6143C38.9183 18.6143 40.8542 17.1842 41.4822 14.691L41.5151 14.5606L39.4071 13.9971L39.3659 14.1178C38.8309 15.6871 37.7858 16.4498 36.1708 16.4498C33.8645 16.4498 32.4318 14.7073 32.4318 11.9026C32.4318 9.09793 33.8645 7.35574 36.1708 7.35574Z"/>
+<path d="M47.7285 8.79119C46.5433 8.79119 45.4858 9.33026 44.8162 10.2546V5.19141H42.5968V18.4673H44.8162V14.4006C44.8162 11.8949 46.0117 10.7536 47.1225 10.7536C48.082 10.7536 48.5289 11.2763 48.5289 12.3988V18.4673H50.7484V11.7926C50.7484 9.8853 49.6477 8.79119 47.7285 8.79119Z"/>
+<path d="M56.2255 8.79117C53.1537 8.79117 51.7546 11.3373 51.7546 13.7027C51.7546 16.0682 53.1537 18.6143 56.2255 18.6143C58.2677 18.6143 59.6145 17.7429 60.4636 15.8714L60.523 15.7404L58.6796 15.0199L58.6219 15.1246C58.0254 16.2095 57.3576 16.652 56.3173 16.652C55.0529 16.652 54.2247 15.8167 54.028 14.3533H60.6044V13.4087C60.6044 11.114 59.1003 8.79117 56.2255 8.79117ZM56.2255 10.7535C57.3176 10.7535 58.055 11.3725 58.3167 12.501H54.1411C54.4451 11.403 55.2143 10.7535 56.2255 10.7535Z"/>
+<path d="M68.4997 15.0951C67.9888 16.1718 67.3074 16.652 66.2905 16.652C64.8923 16.652 64.0576 15.5493 64.0576 13.7027C64.0576 11.8562 64.8923 10.7535 66.2905 10.7535C67.3118 10.7535 68.0135 11.2475 68.499 12.3086L68.5537 12.4282L70.5258 11.6101L70.4762 11.4851C69.7749 9.72263 68.3274 8.79117 66.2905 8.79117C63.5835 8.79117 61.7646 10.7649 61.7646 13.7027C61.7646 16.6406 63.5835 18.6143 66.2905 18.6143C68.3226 18.6143 69.7701 17.6765 70.4762 15.902L70.5263 15.7759L68.5549 14.979L68.4997 15.0951Z"/>
+<path d="M79.4196 8.93821H76.6661L73.5954 12.4744V5.19141H71.3758V18.4673H73.5954V14.2077L76.9374 18.4673H79.6782L75.5116 13.3391L79.4196 8.93821Z"/>
+<path d="M84.0542 8.79117C81.2708 8.79117 79.3266 10.8111 79.3266 13.7027C79.3266 16.5944 81.2708 18.6143 84.0542 18.6143C86.838 18.6143 88.7822 16.5944 88.7822 13.7027C88.7822 10.8111 86.838 8.79117 84.0542 8.79117ZM85.8191 15.8057C85.3877 16.3753 84.8106 16.652 84.0542 16.652C83.2964 16.652 82.6966 16.3672 82.2712 15.8057C81.8326 15.2272 81.6196 14.5394 81.6196 13.7027C81.6196 12.8665 81.8326 12.1782 82.2712 11.5994C82.6966 11.038 83.2964 10.7535 84.0542 10.7535C84.8103 10.7535 85.3877 11.0302 85.8191 11.5994C86.2577 12.1782 86.4708 12.8665 86.4708 13.7027C86.4708 14.5394 86.2577 15.2272 85.8191 15.8057Z"/>
+<path d="M95.7377 12.8764C95.7377 15.0994 94.8119 16.652 93.4863 16.652C92.5772 16.652 92.135 16.1378 92.135 15.0802V8.9382H89.9156V15.6129C89.9156 17.4641 91.0587 18.6143 92.8985 18.6143C93.971 18.6143 94.9866 18.0802 95.7377 17.1349V18.4673H97.9387V8.9382H95.7377V12.8764Z"/>
+<path d="M104.506 16.4325C104.264 16.5781 103.96 16.652 103.603 16.652C102.836 16.652 102.509 16.2425 102.509 15.2823V10.9006H104.97V8.93822H102.509V5.08026L100.289 6.48296V8.93822H98.8017V10.9006H100.289V15.2454C100.289 17.418 101.433 18.6144 103.511 18.6144C104.105 18.6144 104.638 18.4982 105.097 18.2695L105.198 18.2188L104.659 16.3409L104.506 16.4325Z"/>
+<path d="M107.362 15.5682C106.506 15.5682 105.885 16.1971 105.885 17.0636C105.885 17.9162 106.52 18.5593 107.362 18.5593C108.239 18.5593 108.876 17.9304 108.876 17.0636C108.876 16.1971 108.239 15.5682 107.362 15.5682Z"/>
+<path d="M116.262 15.0951C115.751 16.1718 115.07 16.652 114.052 16.652C112.654 16.652 111.82 15.5493 111.82 13.7027C111.82 11.8562 112.654 10.7535 114.052 10.7535C115.074 10.7535 115.775 11.2475 116.261 12.3086L116.316 12.4282L118.288 11.6101L118.238 11.4851C117.537 9.72263 116.09 8.79117 114.052 8.79117C111.345 8.79117 109.527 10.7649 109.527 13.7027C109.527 16.6406 111.345 18.6143 114.052 18.6143C116.085 18.6143 117.532 17.6765 118.238 15.902L118.288 15.7759L116.317 14.979L116.262 15.0951Z"/>
+<path d="M123.672 8.79117C120.888 8.79117 118.944 10.8111 118.944 13.7027C118.944 16.5944 120.888 18.6143 123.672 18.6143C126.455 18.6143 128.4 16.5944 128.4 13.7027C128.4 10.8111 126.455 8.79117 123.672 8.79117ZM125.437 15.8057C125.005 16.3753 124.428 16.652 123.672 16.652C122.914 16.652 122.314 16.3672 121.889 15.8057C121.45 15.2272 121.237 14.5394 121.237 13.7027C121.237 12.8665 121.45 12.1782 121.889 11.5994C122.314 11.038 122.914 10.7535 123.672 10.7535C124.428 10.7535 125.005 11.0302 125.437 11.5994C125.875 12.1782 126.088 12.8665 126.088 13.7027C126.088 14.5394 125.875 15.2272 125.437 15.8057Z"/>
+<path d="M139.855 8.79117C138.759 8.79117 137.712 9.44174 137.008 10.5465C136.583 9.41155 135.667 8.79117 134.401 8.79117C133.36 8.79117 132.488 9.27554 131.8 10.2322V8.93819H129.581V18.4673H131.8V14.7312C131.8 12.315 132.619 10.7535 133.886 10.7535C134.694 10.7535 135.054 11.1818 135.054 12.1417V18.4673H137.255V14.5841C137.255 12.2929 138.093 10.7535 139.341 10.7535C140.148 10.7535 140.509 11.1818 140.509 12.1417V18.4673H142.71V11.8295C142.71 9.89877 141.669 8.79117 139.855 8.79117Z"/>
+</g>
+</svg></div>
     <div class="seg" role="group" aria-label="View">
       <button data-view="learner">Learner</button><button data-view="manager">Manager</button><button data-view="enablement">Enablement</button>
     </div>
   </div>
+  <div class="title"><h1>Your onboarding passport</h1><p>NORAM commercial onboarding. Your schedule, stamps and next steps.</p></div>
   <div class="banner" id="banner"></div>
   <div class="bar" id="bar"></div>
   <main id="main"></main>
@@ -1065,7 +1111,7 @@ function boardingPass(p) {
   return `<div class="pass"><div class="k">Next up · ${next.k}</div><div class="t">${esc(next.title)}</div><div>${fmt(next.s, tz, { weekday: 'long', month: 'short', day: 'numeric' })} · ${t(next.s, tz)} · ${where}</div></div>`;
 }
 
-function stampDot(id, label, set) { const on = set.has(id); return `<div class="stamp ${on ? 'earned' : ''}" title="${esc(label)}">${on ? 'DONE' : '—'}</div>`; }
+function stampDot(id, label, set) { const on = set.has(id); return `<div class="stamp ${on ? 'earned' : ''}" title="${esc(label)}">${on ? 'DONE' : '–'}</div>`; }
 
 function weekPage(p, wk) {
   const set = earned(p), tz = ZONE[p.coast] ?? ZONE.east;
@@ -1108,7 +1154,7 @@ function manager() {
 
 function enablement() {
   const dec = D.decisions;
-  return `<div class="page"><h2>Cohort roster</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Segment</th><th>Coast</th><th>Manager</th></tr></thead><tbody>${D.people.map(p => `<tr><td>${esc(p.firstName)} ${esc(p.lastName)}</td><td>${esc(p.email)}</td><td>${esc(p.role ?? '—')}</td><td>${esc(p.segment ?? '—')}</td><td>${esc(p.coast ?? '—')}</td><td>${esc(p.manager)}</td></tr>`).join('')}</tbody></table></div></div>
+  return `<div class="page"><h2>Cohort roster</h2><div class="tbl"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Segment</th><th>Coast</th><th>Manager</th></tr></thead><tbody>${D.people.map(p => `<tr><td>${esc(p.firstName)} ${esc(p.lastName)}</td><td>${esc(p.email)}</td><td>${esc(p.role ?? '–')}</td><td>${esc(p.segment ?? '–')}</td><td>${esc(p.coast ?? '–')}</td><td>${esc(p.manager)}</td></tr>`).join('')}</tbody></table></div></div>
   <div class="page"><h2>Needs a decision</h2>${dec && (dec.errors.length || dec.decisions.length) ? `<ul>${dec.errors.map(e => `<li><strong>Rejected</strong> line ${e.line} ${esc(e.name)}: ${esc(e.problems.join('; '))}</li>`).join('')}${dec.decisions.map(d => d.needs.map(n => `<li>${esc(d.name)}: ${esc(n.why)}</li>`).join('')).join('')}</ul>` : '<p class="muted">Nothing waiting.</p>'}</div>
   <div class="page"><h2>Stamp queue</h2><p class="muted">Placeholder. Weekly Spark report, Meet attendance and manager sign-offs will propose stamps here for your approval. Nothing is awarded automatically.</p></div>
   <div class="page"><h2>Open schedule issues</h2><ul>${D.schedule.openIssues.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`;
